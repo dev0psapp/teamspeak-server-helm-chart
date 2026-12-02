@@ -1,0 +1,42 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+annotations:
+  artifacthub.io/signKey: |
+    fingerprint: BB3683AE03871F586599A53E3266DF2739BE8939
+    url: https://raw.githubusercontent.com/dev0psapp/teamspeak-server-helm-chart/main/pgp-public-key.asc
+apiVersion: v2
+appVersion: 1.2.0
+description: A Helm chart for TeamSpeak 3 Server with DNS support
+keywords:
+- - teamspeak
+- - voip
+- - voice
+maintainers:
+- - email: admin@dev0ps.app
+  name: dev0ps
+name: teamspeak
+sources:
+- - https://github.com/dev0psapp/teamspeak-server-helm-chart
+type: application
+version: 1.2.2
+
+...
+files:
+  teamspeak-1.2.2.tgz: sha256:ab7c8442b4c78d20f95441b7b576173af8ca577b913888ed4817ac1f0d9892d7
+-----BEGIN PGP SIGNATURE-----
+
+wsFcBAEBCgAQBQJrECG0CRAyZt8nOb6JOQAArsIQAHgPQOZ5iLbBk5/iBz2mSJOY
+NI7q8oIzI+iJWiv19fYo5zHBvbCnanczsnzT+PiXN+AbPviNaFRSDlWCYQd1PCj1
+lJGDfMsSZlyrO1stgvX8VFbfTYtcjKoHted2p+oUVZhhkrYcEpF0PP01W9H8T/bF
+uNS7CdsAo0pIexhiC3Do9MDau7oJspDEg5jZzN+12CKdQVqXRSOL2bebX1zja0mr
+AQ7D/O9A2REszhra09PpJmTQOtdvLbBTYq+WiPvYnAFIH9Xve8Crd+bL6yODqHn2
+K9WbAKhP0/QGpMDs1Z2g5GwCuZILVCnt38MPH/V0YxgmxetQkcjhs/1hjU9GO5Xm
+7j1tcuyo0MFrhainvUivXciGq2abwb7bxy2R63KRCUmuLs0ahAtxNHyH7zP+gByE
+fgY8mD3GL+KlEMfvO7lyPEe1jWgPnqEifE9aSBD6pbkxMxax8NLCvIn+DEn4IMRZ
+itxV6MDZmPiXx3hMM7IetG9LybNa3jwrGEEg6RQlBM83lT1nfPa9mQHOqHTUSreX
+VAI1qKpIx0Spr0aldZDOTZjVe1ktUXTmtb6YAkFSS2HKvFhdW9vM4jDY201sk7hF
+jAe2rIZs69FVS9yLsjNV6A6bwUjYdvVbeUKbmwzXWsqoY+ZE6pvQXQGUREIf2prL
+tBO2I+pBcpFNaHEYpkg8
+=+Dpq
+-----END PGP SIGNATURE-----
