@@ -1,12 +1,12 @@
 apiVersion: v2
 annotations:
   artifacthub.io/signKey: |
-    fingerprint: 7356F4F0F949F07AB053818320C3C9CB2B7E1B00
-    url: https://keys.openpgp.org/vks/v1/by-fingerprint/7356F4F0F949F07AB053818320C3C9CB2B7E1B00
+    fingerprint: BB3683AE03871F586599A53E3266DF2739BE8939
+    url: https://raw.githubusercontent.com/dev0psapp/teamspeak-server-helm-chart/main/pgp-public-key.asc
 name: teamspeak
 description: A Helm chart for TeamSpeak 3 Server with DNS support
 type: application
-version: 1.2.0
+version: 1.2.1
 appVersion: "1.2.0"
 keywords:
   - teamspeak

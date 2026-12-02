@@ -84,20 +84,32 @@ jobs:
       - name: Install Helm
         uses: azure/setup-helm@v3
 
+      - name: Import chart signing key
+        env:
+          HELM_GPG_PRIVATE_KEY: ${{ secrets.HELM_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$HELM_GPG_PRIVATE_KEY" ]; then
+            echo "HELM_GPG_PRIVATE_KEY is required to sign the chart."
+            exit 1
+          fi
+          gpg --batch --import <<< "$HELM_GPG_PRIVATE_KEY"
+          gpg --export-secret-keys > "$HOME/.gnupg/secring.gpg"
+
       - name: Package and Publish to GitHub Pages
         run: |
-          # 1. Package the chart (it now uses the new version in Chart.yaml)
+          # 1. Package and sign the chart (it now uses the new version in Chart.yaml)
           mkdir -p /tmp/chart-package
-          helm package . -d /tmp/chart-package
+          helm package --sign --key admin@dev0ps.app --keyring "$HOME/.gnupg/secring.gpg" . -d /tmp/chart-package
 
           # 2. Switch to gh-pages branch
           git fetch origin gh-pages
           git checkout gh-pages
 
-          # 3. Copy the new package and metadata
-          cp /tmp/chart-package/*.tgz .
+          # 3. Copy the new package, provenance and metadata
+          cp /tmp/chart-package/*.tgz /tmp/chart-package/*.prov .
           cp "$GITHUB_WORKSPACE/artifacthub-repo.yml" . || true
           cp "$GITHUB_WORKSPACE/README.md" . || true
+          cp "$GITHUB_WORKSPACE/pgp-public-key.asc" .
 
           # 4. Update index.yaml
           # This command reads the metadata from the .tgz package (which comes from Chart.yaml)

@@ -1,6 +1,6 @@
 # teamspeak
 
-![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.2.0](https://img.shields.io/badge/AppVersion-1.2.0-informational?style=flat-square)
+![Version: 1.2.1](https://img.shields.io/badge/Version-1.2.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.2.0](https://img.shields.io/badge/AppVersion-1.2.0-informational?style=flat-square)
 
 Helm chart for a TeamSpeak 3 server on Kubernetes. It runs a single server instance, keeps the server data on a persistent volume, and exposes the voice, ServerQuery and file transfer ports through a Service. Set `service.hostname` when the server should be reachable on a public DNS name.
 

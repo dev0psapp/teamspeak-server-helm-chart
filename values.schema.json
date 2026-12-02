@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "TeamSpeak",
+  "description": "Values for the TeamSpeak 3 server chart.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "replicaCount": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of server pods. TeamSpeak keeps state on one volume, so this stays at 1."
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "TeamSpeak server image.",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "description": "Image repository."
+        },
+        "pullPolicy": {
+          "type": "string",
+          "enum": ["Always", "IfNotPresent", "Never"],
+          "description": "Image pull policy."
+        },
+        "tag": {
+          "type": "string",
+          "description": "Image tag. Defaults to the chart appVersion when empty."
+        }
+      }
+    },
+    "imagePullSecrets": {
+      "type": "array",
+      "description": "Secrets used to pull the image from a private registry.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "nameOverride": {
+      "type": "string",
+      "description": "Override the chart name used in resource names."
+    },
+    "fullnameOverride": {
+      "type": "string",
+      "description": "Override the full resource name."
+    },
+    "teamspeak": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "TeamSpeak server settings.",
+      "properties": {
+        "license": {
+          "type": "string",
+          "description": "Value of TS3SERVER_LICENSE. Use accept to run the server."
+        },
+        "serverName": {
+          "type": "string",
+          "description": "ServerQuery name (TS3SERVER_SERVERQUERY_NAME)."
+        },
+        "serverPassword": {
+          "type": "string",
+          "description": "Reserved server password value."
+        },
+        "serverAdmin": {
+          "type": "string",
+          "description": "Server admin account name."
+        },
+        "extraEnv": {
+          "type": "array",
+          "description": "Extra environment variables for the server container.",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Service that exposes voice, ServerQuery and file transfer.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ClusterIP", "NodePort", "LoadBalancer"],
+          "description": "Kubernetes service type."
+        },
+        "hostname": {
+          "type": "string",
+          "description": "Public DNS name. Also set as an external-dns hostname, for example teamspeak.domainnameformyts.com."
+        },
+        "loadBalancerIP": {
+          "type": "string",
+          "description": "Fixed IP address requested for a LoadBalancer service."
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to the Service."
+        },
+        "voice": {
+          "$ref": "#/$defs/servicePort",
+          "description": "Voice port. TeamSpeak clients use UDP 9987."
+        },
+        "serverquery": {
+          "$ref": "#/$defs/servicePort",
+          "description": "ServerQuery admin port. Default is TCP 10011."
+        },
+        "filetransfer": {
+          "$ref": "#/$defs/servicePort",
+          "description": "File transfer port. Default is TCP 30033."
+        }
+      }
+    },
+    "ingress": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional ingress settings for the TCP admin ports.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Create an Ingress resource when true."
+        },
+        "className": {
+          "type": "string",
+          "description": "Ingress class name."
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to the Ingress."
+        },
+        "host": {
+          "type": "string",
+          "description": "Hostname for the Ingress."
+        },
+        "tls": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Enable TLS on the Ingress."
+            },
+            "secretName": {
+              "type": "string",
+              "description": "TLS secret name."
+            }
+          }
+        }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Persistent storage for TeamSpeak data.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Store server data on a persistent volume."
+        },
+        "storageClass": {
+          "type": "string",
+          "description": "Storage class. Empty uses the cluster default."
+        },
+        "accessMode": {
+          "type": "string",
+          "enum": ["ReadWriteOnce", "ReadWriteMany", "ReadWriteOncePod"],
+          "description": "Volume access mode."
+        },
+        "size": {
+          "type": "string",
+          "description": "Volume size, for example 5Gi."
+        },
+        "existingClaim": {
+          "type": "string",
+          "description": "Use this existing PersistentVolumeClaim instead of creating one."
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to the PersistentVolumeClaim."
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "CPU and memory requests and limits for the server container."
+    },
+    "nodeSelector": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Node selector for the server pod."
+    },
+    "tolerations": {
+      "type": "array",
+      "description": "Tolerations for the server pod.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "affinity": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Affinity rules for the server pod."
+    },
+    "podAnnotations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Annotations added to the server pod."
+    },
+    "podSecurityContext": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Pod security context. The data volume is writable by fsGroup 9987."
+    },
+    "securityContext": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Container security context. The server runs as user 9987."
+    },
+    "livenessProbe": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Liveness probe. Default checks the ServerQuery TCP port."
+    },
+    "readinessProbe": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Readiness probe. Default checks the ServerQuery TCP port."
+    }
+  },
+  "$defs": {
+    "servicePort": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Service port."
+        },
+        "protocol": {
+          "type": "string",
+          "enum": ["TCP", "UDP"],
+          "description": "Service port protocol."
+        },
+        "nodePort": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Fixed node port used when the service type is NodePort."
+        }
+      }
+    }
+  }
+}
